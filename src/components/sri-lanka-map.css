@@ -21,13 +21,17 @@
   overflow: visible;
 }
 
-.sl-island-path {
+.sl-island-fill {
+  filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.75));
+}
+
+.sl-island-outline {
+  fill: none;
   stroke: rgba(197, 160, 89, 0.72);
   stroke-width: 1.15px;
   stroke-linecap: round;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
-  filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.75));
 }
 
 .sl-map-route {
@@ -53,15 +57,7 @@
   stroke-width: 1px;
   transform-box: fill-box;
   transform-origin: center;
-  animation: sl-marker-pulse 3.2s ease-out infinite;
-}
-
-.sl-pulse-1 { animation-delay: 1s; }
-.sl-pulse-2 { animation-delay: 2s; }
-
-@keyframes sl-marker-pulse {
-  0% { transform: scale(0.45); opacity: 0.75; }
-  100% { transform: scale(1.45); opacity: 0; }
+  opacity: 0;
 }
 
 .sl-map-pin-ring {
@@ -123,9 +119,69 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .sl-map-pulse {
-    animation: none;
+@media (prefers-reduced-motion: no-preference) {
+  .sl-map-awaiting-reveal:not(.sl-map-revealed) :is(.sl-island-outline, .sl-map-marker, .sl-map-label, .sl-map-route) {
     opacity: 0;
   }
+
+  .sl-map-revealed .sl-island-outline {
+    stroke-dasharray: 1;
+    animation: sl-map-stroke-draw 730ms cubic-bezier(.25, .72, .32, 1) both;
+  }
+
+  .sl-map-container [data-reveal-order="0"] { --pin-delay: 240ms; }
+  .sl-map-container [data-reveal-order="1"] { --pin-delay: 420ms; }
+  .sl-map-container [data-reveal-order="2"] { --pin-delay: 600ms; }
+
+  .sl-map-revealed .sl-map-pin-body {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: sl-map-pin-lock 430ms ease-out var(--pin-delay, 0ms) both;
+  }
+
+  .sl-map-revealed .sl-map-leader {
+    stroke-dasharray: 1;
+    animation: sl-map-stroke-draw 280ms ease-out calc(var(--pin-delay, 0ms) + 145ms) both;
+  }
+
+  .sl-map-revealed .sl-map-label {
+    animation: sl-map-label-lock 260ms ease-out calc(var(--pin-delay, 0ms) + 210ms) both;
+  }
+
+  .sl-map-revealed .sl-map-pulse {
+    animation: sl-map-pin-pulse 540ms ease-out calc(var(--pin-delay, 0ms) + 340ms) both;
+  }
+
+  .sl-map-revealed .sl-map-route {
+    animation: sl-map-route-reveal 420ms ease-out 700ms both;
+  }
+}
+
+@keyframes sl-map-pin-lock {
+  0% { opacity: 0; transform: translateY(-5px) scale(.55); }
+  23% { opacity: .7; transform: translate(-5px, -2px) scale(.85); filter: drop-shadow(5px 0 #c5a05985); }
+  36% { opacity: .9; transform: translate(4px, 1px) scale(.98); filter: drop-shadow(-4px 0 #c5a05970); }
+  52% { opacity: 1; transform: translateX(-1px) scale(1.14); filter: drop-shadow(0 0 #c5a05900); }
+  100% { opacity: 1; transform: none; filter: none; }
+}
+
+@keyframes sl-map-stroke-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes sl-map-label-lock {
+  from { opacity: 0; translate: 5px 0; }
+  45% { opacity: .74; translate: -2px 0; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes sl-map-pin-pulse {
+  from { opacity: .7; transform: scale(.5); }
+  to { opacity: 0; transform: scale(1.3); }
+}
+
+@keyframes sl-map-route-reveal {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }

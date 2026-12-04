@@ -275,7 +275,7 @@ function App() {
   const visibleProjects =
     filter === 'All projects' ? projects : projects.filter((project) => project.category === filter);
 
-  useSiteMotion(siteRef);
+  useSiteMotion(siteRef, filter);
 
   const handleContact = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -740,42 +740,31 @@ function App() {
         </section>
       </main>
 
-      {/* ============================================================== */}
-      {/* MULTI-COLUMN ARCHIVAL FOOTER                                   */}
-      {/* ============================================================== */}
       <footer className="site-footer">
         <div className="shell">
           <div className="footer-top">
             <div>
               <a className="brand footer-brand" href="#top">
-                <img src="/res/img/ism-logo-official-white.png" alt="iSM" />
+                <img src="/res/img/ism-logo-official-white.png" alt="" />
                 <span className="brand-copy">
                   <strong>I SHOP MARKETING</strong>
                   <small>ALWAYS ON TIME</small>
                 </span>
               </a>
-              <p>
-                Marketing and creative agency based in Colombo, Sri Lanka.
-              </p>
+              <p className="footer-description">Marketing and creative agency based in Colombo, Sri Lanka.</p>
             </div>
-            <div className="footer-links">
-              <span>EXPLORE</span>
-              {navLinks.map(([label, href]) => (
-                <a key={href} href={href}>
-                  {label}
-                </a>
-              ))}
-            </div>
-            <div className="footer-links">
-              <span>DIRECT CONTACT</span>
-              <a href="tel:0717000779">071 7000 779</a>
-              <a href={`mailto:${companyEmail}`}>{companyEmail}</a>
-              <a href="https://www.ishopmarketing.com" target="_blank" rel="noreferrer">
-                www.ishopmarketing.com <ArrowUpRight size={13} />
-              </a>
-              <span className="footer-cities">
-                {officeLocations.map(({ city }) => city).join(' · ').toUpperCase()}
-              </span>
+            <nav className="footer-nav" aria-label="Footer">
+              <span className="footer-label">Explore</span>
+              <div className="footer-links">
+                {navLinks.map(([label, href]) => <a key={href} href={href}>{label}</a>)}
+              </div>
+            </nav>
+            <div className="footer-contact">
+              <span className="footer-label">Contact</span>
+              <div className="footer-links">
+                <a href="tel:0717000779">071 7000 779</a>
+                <a href={`mailto:${companyEmail}`}>{companyEmail}</a>
+              </div>
             </div>
           </div>
           <div className="footer-bottom">

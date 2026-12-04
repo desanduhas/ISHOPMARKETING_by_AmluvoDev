@@ -4,8 +4,58 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
+const sectionDetails = [
+  ['#work', '.work-heading > p, .filter-segmented'],
+  ['#about', '.lead, .about-signature, .profile-stats > div, .about-values > div'],
+  ['#services', '.services-heading p, .service-cta, .service-card'],
+  ['.video-reel-content', ':scope > *'],
+  ['.statement-inner', ':scope > *'],
+  ['#locations', '.location-row, .gold-link'],
+  ['#team', '.team-card'],
+  ['#faq', '.faq-item, .faq-contact'],
+  ['#contact', '.contact-copy > p:first-of-type, .contact-detail-card, .other-contacts, .contact-form'],
+  ['.site-footer', '.footer-top > div, .footer-nav, .footer-bottom'],
+];
+
+function observeScrollAppearance(elements: Iterable<HTMLElement>) {
+  if (typeof IntersectionObserver === 'undefined') return;
+  const targets: HTMLElement[] = [];
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(({ isIntersecting, target }) => {
+      if (!isIntersecting || target.getAttribute('data-scroll-appear') !== 'waiting') return;
+      target.setAttribute('data-scroll-appear', 'entered');
+      observer.unobserve(target);
+    });
+  });
+  const showFocusedElement = (event: FocusEvent) => {
+    const element = event.currentTarget as HTMLElement;
+    element.removeAttribute('data-scroll-appear');
+    observer.unobserve(element);
+  };
+
+  // Content in the initial viewport, including on a deep link, is already visible.
+  Array.from(elements).forEach((element, index) => {
+    const { top, bottom } = element.getBoundingClientRect();
+    if (bottom > 0 && top < window.innerHeight) return;
+    targets.push(element);
+    element.setAttribute('data-scroll-appear', 'waiting');
+    element.style.setProperty('--scroll-appear-delay', `${(index % 4) * 45}ms`);
+    element.addEventListener('focusin', showFocusedElement, { once: true });
+    observer.observe(element);
+  });
+
+  return () => {
+    observer.disconnect();
+    targets.forEach((element) => {
+      element.removeAttribute('data-scroll-appear');
+      element.style.removeProperty('--scroll-appear-delay');
+      element.removeEventListener('focusin', showFocusedElement);
+    });
+  };
+}
+
 /** Keep scroll work outside React rendering, and cleanly revert on unmount. */
-export function useSiteMotion(rootRef: RefObject<HTMLDivElement | null>) {
+export function useSiteMotion(rootRef: RefObject<HTMLDivElement | null>, projectFilter: string) {
   useLayoutEffect(() => {
     const root = rootRef.current;
     if (!root) return;
@@ -48,9 +98,10 @@ export function useSiteMotion(rootRef: RefObject<HTMLDivElement | null>) {
         },
       );
 
-      gsap.from(select('.hero-content'), {
+      gsap.from(select('.hero-content > *'), {
         y: 10,
-        duration: 0.65,
+        duration: 0.62,
+        stagger: 0.055,
         ease: 'power3.out',
         clearProps: 'transform',
       });
@@ -65,18 +116,6 @@ export function useSiteMotion(rootRef: RefObject<HTMLDivElement | null>) {
           end: 'bottom 55%',
           scrub: 0.36,
         },
-      });
-
-      select('.video-reel-content, .statement-inner').forEach((content: HTMLElement) => {
-        gsap.from(content.children, {
-          y: 18,
-          opacity: 0.75,
-          duration: 0.65,
-          stagger: 0.09,
-          ease: 'power2.out',
-          scrollTrigger: { trigger: content, start: 'top 90%', once: true },
-          clearProps: 'transform,opacity',
-        });
       });
 
       // Separate the film and its foreground copy as the frame crosses the viewport.
@@ -104,28 +143,25 @@ export function useSiteMotion(rootRef: RefObject<HTMLDivElement | null>) {
         },
       });
 
-      select('.section-pad h2').forEach((heading: HTMLElement) => {
-        gsap.from(heading, {
-          y: 14,
-          duration: 0.55,
-          ease: 'power3.out',
-          scrollTrigger: { trigger: heading, start: 'top 92%', once: true },
-          clearProps: 'transform',
-        });
+      // Move the map artwork and labels together, using the stationary figure for scroll measurements.
+      gsap.fromTo(select('#locations .sl-map-plot'), { y: 28, scale: 0.98 }, {
+        y: -18,
+        scale: 1,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: select('#locations .sl-map-container')[0],
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: 0.55,
+        },
       });
 
-      select('.service-card, .team-card, .location-row').forEach(
-        (item: HTMLElement, index: number) => {
-          gsap.from(item, {
-            y: 20,
-            opacity: 0,
-            duration: 0.55,
-            delay: (index % 4) * 0.05,
-            scrollTrigger: { trigger: item, start: 'top 95%', once: true },
-            clearProps: 'transform,opacity',
-          });
-        },
-      );
+      const appearTargets = Array.from(root.querySelectorAll<HTMLElement>('.section-pad h2'));
+      sectionDetails.forEach(([sectionSelector, detailSelector]) => {
+        const section = root.querySelector(sectionSelector);
+        if (section) appearTargets.push(...section.querySelectorAll<HTMLElement>(detailSelector));
+      });
+      return observeScrollAppearance(appearTargets);
     });
 
     const layout = new ResizeObserver(refresh);
@@ -142,4 +178,14 @@ export function useSiteMotion(rootRef: RefObject<HTMLDivElement | null>) {
       media.revert();
     };
   }, [rootRef]);
+
+  useLayoutEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    const media = gsap.matchMedia();
+    media.add('(prefers-reduced-motion: no-preference)', () =>
+      observeScrollAppearance(root.querySelectorAll<HTMLElement>('.project-card')),
+    );
+    return () => media.revert();
+  }, [rootRef, projectFilter]);
 }

@@ -1,4 +1,4 @@
-import { useId } from 'react';
+import { useId, useLayoutEffect, useRef } from 'react';
 import mapData from './srilanka_map_path.json';
 import './sri-lanka-map.css';
 
@@ -11,6 +11,7 @@ const offices = [
 ] as const;
 
 export default function SriLankaMap() {
+  const mapRef = useRef<HTMLElement>(null);
   const id = useId();
   const landId = `${id}-land`;
   const dotsId = `${id}-dots`;
@@ -22,8 +23,26 @@ export default function SriLankaMap() {
   const [ax, ay] = mapData.cities.Anuradhapura;
   const [px, py] = mapData.cities.Polonnaruwa;
 
+  useLayoutEffect(() => {
+    const map = mapRef.current;
+    if (!map || typeof IntersectionObserver === 'undefined') return;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio < 0.24) return;
+      map.classList.add('sl-map-revealed');
+      observer.disconnect();
+    }, { threshold: 0.24 });
+
+    map.classList.add('sl-map-awaiting-reveal');
+    observer.observe(map);
+    return () => {
+      observer.disconnect();
+      map.classList.remove('sl-map-awaiting-reveal', 'sl-map-revealed');
+    };
+  }, []);
+
   return (
-    <figure className="sl-map-container">
+    <figure ref={mapRef} className="sl-map-container">
       <div className="sl-map-plot">
         <svg
           className="sl-map-svg"
@@ -56,8 +75,9 @@ export default function SriLankaMap() {
 
           <ellipse cx="195" cy="255" rx="155" ry="200" fill={`url(#${glowId})`} />
 
-          <path d={mapData.path} fill={`url(#${landId})`} className="sl-island-path" />
+          <path className="sl-island-fill" d={mapData.path} fill={`url(#${landId})`} />
           <path d={mapData.path} fill={`url(#${dotsId})`} />
+          <path className="sl-island-outline" d={mapData.path} pathLength={1} />
 
           {/* Subtle connecting network curves */}
           <path className="sl-map-route" d={`M ${cx} ${cy} Q 100 272 ${ax} ${ay}`} />
@@ -71,28 +91,34 @@ export default function SriLankaMap() {
             const isHeadOffice = 'headOffice' in office;
 
             return (
-              <g key={office.name} className={isHeadOffice ? 'sl-map-marker is-head-office' : 'sl-map-marker'}>
-                <path className="sl-map-leader" d={`M ${x} ${y} L ${office.elbow} ${labelY} H ${lineEnd}`} />
-                <circle
-                  className={`sl-map-pulse sl-pulse-${index}`}
-                  cx={x}
-                  cy={y}
-                  r={isHeadOffice ? 16 : 13}
+              <g
+                key={office.name}
+                className={isHeadOffice ? 'sl-map-marker is-head-office' : 'sl-map-marker'}
+                data-reveal-order={index}
+              >
+                <path
+                  className="sl-map-leader"
+                  d={`M ${x} ${y} L ${office.elbow} ${labelY} H ${lineEnd}`}
+                  pathLength={1}
                 />
-                <circle className="sl-map-pin-ring" cx={x} cy={y} r={isHeadOffice ? 8 : 6.5} />
-                <circle className="sl-map-pin" cx={x} cy={y} r={isHeadOffice ? 4.2 : 3.2} />
+                <g className="sl-map-pin-body">
+                  <circle className="sl-map-pulse" cx={x} cy={y} r={isHeadOffice ? 16 : 13} />
+                  <circle className="sl-map-pin-ring" cx={x} cy={y} r={isHeadOffice ? 8 : 6.5} />
+                  <circle className="sl-map-pin" cx={x} cy={y} r={isHeadOffice ? 4.2 : 3.2} />
+                </g>
               </g>
             );
           })}
         </svg>
 
         <div className="sl-map-labels" aria-hidden="true">
-          {offices.map((office) => {
+          {offices.map((office, index) => {
             const [x, y] = office.label;
             return (
               <span
                 key={office.name}
                 className={`sl-map-label align-${office.align}`}
+                data-reveal-order={index}
                 style={{
                   left: `${((x - plot.x) / plot.width) * 100}%`,
                   top: `${((y - plot.y) / plot.height) * 100}%`,
