@@ -4,25 +4,25 @@ import App from './CompanySite';
 import './index.css';
 import './company-site.css';
 import './site-motion.css';
-import './envato-style.css';
-import './apple-ios-theme.css';
-import './company-hero.css';
 
-const resetPageToTop = () => {
-  if ('scrollRestoration' in window.history) {
-    window.history.scrollRestoration = 'manual';
+const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+
+if (navigation?.type === 'reload') {
+  const previousRestoration = history.scrollRestoration;
+  history.scrollRestoration = 'manual';
+  if (location.hash) {
+    history.replaceState(history.state, '', location.pathname + location.search);
   }
 
-  if (window.location.hash) {
-    window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}`);
-  }
-
-  window.scrollTo(0, 0);
-  window.requestAnimationFrame(() => window.scrollTo(0, 0));
-};
-
-resetPageToTop();
-window.addEventListener('pageshow', resetPageToTop);
+  const startAtTop = () => window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  startAtTop();
+  window.addEventListener('pageshow', () => {
+    requestAnimationFrame(() => {
+      startAtTop();
+      history.scrollRestoration = previousRestoration;
+    });
+  }, { once: true });
+}
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>

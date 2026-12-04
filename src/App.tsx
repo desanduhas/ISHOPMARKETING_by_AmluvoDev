@@ -1,5 +1,6 @@
 import React, { FormEvent, useEffect, useRef, useState } from 'react';
 import Lenis from 'lenis';
+import SriLankaMap from './components/SriLankaMap';
 import {
   ArrowUpRight,
   Award,
@@ -255,15 +256,9 @@ const portfolioItems = [
 const teamMembers = [
   {
     name: 'I K S Ilangakoon',
-    role: 'Managing Director',
+    role: 'Chairman',
     domain: 'Enterprise Sovereign Strategy & Growth Architecture',
     bio: 'Oversees overall company governance, enterprise partnerships, and long-term expansion across Sri Lanka.',
-  },
-  {
-    name: 'I Y R Ilangakoon',
-    role: 'General Manager',
-    domain: 'Operational Stewardship & Client Delivery',
-    bio: 'Directs daily agency operations, cross-department logistics, and ensures the "Always On Time" promise.',
   },
   {
     name: 'Sanjana Prasad',
@@ -272,20 +267,14 @@ const teamMembers = [
     bio: 'Leads digital innovation, algorithmic paid media execution, and omnichannel conversion optimization.',
   },
   {
-    name: 'Chamathka Wijesinghe',
-    role: 'Assistant Operations Manager',
-    domain: 'Client Onboarding & Quality Control Protocols',
-    bio: 'Ensures flawless campaign onboarding, creative quality assurance, and seamless client communication.',
-  },
-  {
-    name: 'Isanga Sathsara',
-    role: 'Assistant Operations Manager',
-    domain: 'Analytics & Campaign Execution',
-    bio: 'Specializes in real-time attribution data, audience analytics, and multi-channel campaign deployment.',
+    name: 'I Y R Ilangakoon',
+    role: 'General Manager',
+    domain: 'Operational Stewardship & Client Delivery',
+    bio: 'Directs daily agency operations, cross-department logistics, and ensures the "Always On Time" promise.',
   },
 ];
 
-// 4 Strategic Regional Offices from PDF Page 5
+// Head office and regional offices currently listed on the website.
 const regionalOffices = [
   {
     city: 'Colombo',
@@ -293,13 +282,6 @@ const regionalOffices = [
     address: 'No 33, Collingwood Place, Wellawatta, Colombo 06',
     status: 'MAIN OFFICE',
     detail: 'Strategic consulting, brand identity studio, and central executive command.',
-  },
-  {
-    city: 'Kandy',
-    role: 'Central Highlands Regional Office',
-    address: 'Central Province Regional Command, Kandy',
-    status: 'REGIONAL HUB',
-    detail: 'Serving the central hill country, plantation enterprises, and regional hospitality brands.',
   },
   {
     city: 'Anuradhapura',
@@ -545,7 +527,7 @@ export default function App() {
               Client Portfolio
             </button>
             <button onClick={() => scrollToSection('offices')} className="text-left py-2 border-b border-white/[0.05]">
-              Regional Offices (4)
+              Office Locations ({regionalOffices.length})
             </button>
             <button onClick={() => scrollToSection('team')} className="text-left py-2 border-b border-white/[0.05]">
               Executive Team
@@ -618,8 +600,8 @@ export default function App() {
               <div className="text-[8px] text-[#a8a49c]">Completed on time</div>
             </div>
             <div className="text-left px-4 py-2 border-r border-white/[0.06]">
-              <div className="text-[9px] uppercase tracking-[0.2em] text-[#c5a059] font-cinzel">REGIONAL OFFICES</div>
-              <div className="text-2xl font-serif-luxury font-bold text-[#f5f2eb] mt-0.5">04</div>
+              <div className="text-[9px] uppercase tracking-[0.2em] text-[#c5a059] font-cinzel">OFFICE LOCATIONS</div>
+              <div className="text-2xl font-serif-luxury font-bold text-[#f5f2eb] mt-0.5">{String(regionalOffices.length).padStart(2, '0')}</div>
               <div className="text-[8px] text-[#a8a49c]">Island-wide presence</div>
             </div>
             <div className="text-left px-4 py-2">
@@ -747,7 +729,7 @@ export default function App() {
                       STRATEGIC REGIONAL OFFICES
                     </div>
                     <p className="text-[11px] text-[#a8a49c] mt-1">
-                      Colombo (Headquarters), Kandy, Anuradhapura, and Polonnaruwa.
+                      Colombo (head office), Anuradhapura and Polonnaruwa.
                     </p>
                   </div>
                 </div>
@@ -1101,32 +1083,19 @@ export default function App() {
                 ISLAND-WIDE OPERATIONAL NETWORK
               </div>
               <h2 className="font-serif-luxury text-4xl sm:text-5xl lg:text-6xl text-[#f5f2eb] font-light">
-                4 Strategic Regional Offices
+                {regionalOffices.length} Office Locations
               </h2>
             </div>
             <p className="max-w-md text-sm text-[#a8a49c] font-light leading-relaxed">
-              With our central headquarters in Colombo and regional command bases in Kandy, Anuradhapura, and Polonnaruwa,
+              With a head office in Colombo and regional offices in Anuradhapura and Polonnaruwa,
               we ensure physical agility and local market mastery.
             </p>
           </div>
 
           {/* Map + Offices Grid */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            {/* Left: Cropped Map of Sri Lanka from Page 5 */}
-            <div className="lg:col-span-5 luxury-card rounded-2xl p-6 relative overflow-hidden flex flex-col items-center">
-              <div className="text-[10px] font-cinzel tracking-[0.25em] text-[#c5a059] uppercase mb-4 text-center">
-                OFFICIAL SRI LANKA FOOTPRINT
-              </div>
-              <div className="w-full max-w-sm rounded-xl overflow-hidden border border-white/[0.08] bg-black/40">
-                <img
-                  src="/res/crops/srilanka_offices_map.jpg"
-                  alt="I Shop Marketing Regional Offices Map"
-                  className="w-full h-auto object-contain filter contrast-[1.05]"
-                />
-              </div>
-              <div className="mt-4 text-center text-[10px] text-[#a8a49c] font-cinzel tracking-wider">
-                COLOMBO • KANDY • ANURADHAPURA • POLONNARUWA
-              </div>
+            <div className="lg:col-span-5">
+              <SriLankaMap />
             </div>
 
             {/* Right: Office Cards */}
@@ -1279,8 +1248,8 @@ export default function App() {
                   </span>
                   <div className="space-y-1 text-sm font-cinzel tracking-wider text-[#f5f2eb]">
                     <div>
-                      <a href="mailto:info.ishopmarketing@gmail.com" className="hover:text-[#c5a059] transition-colors text-[#c5a059]">
-                        info.ishopmarketing@gmail.com
+                      <a href="mailto:info@ishopmarketing.com" className="hover:text-[#c5a059] transition-colors text-[#c5a059]">
+                        info@ishopmarketing.com
                       </a>
                     </div>
                     <div>

@@ -88,7 +88,7 @@ body, .company-site {
    ========================================================================== */
 
 .hero h1 {
-  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-family: var(--font-display) !important;
   font-size: clamp(66px, 7.8vw, 114px) !important;
   font-weight: 500 !important;
   line-height: 0.92 !important;
@@ -161,7 +161,7 @@ body, .company-site {
 
 .button {
   border-radius: 999px !important;
-  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-family: var(--font-body) !important;
   font-size: 11px !important;
   font-weight: 700 !important;
   letter-spacing: 0.08em !important;
@@ -273,65 +273,6 @@ body, .company-site {
 .process-card p {
   color: #bab6aa !important;
   line-height: 1.8 !important;
-}
-
-/* Service Detail Glass Card */
-.service-detail {
-  border-radius: 26px !important;
-  background: linear-gradient(155deg, rgba(26, 27, 21, 0.78) 0%, rgba(13, 14, 11, 0.92) 100%) !important;
-  backdrop-filter: blur(26px) saturate(190%) !important;
-  -webkit-backdrop-filter: blur(26px) saturate(190%) !important;
-  border: 1px solid rgba(197, 160, 89, 0.26) !important;
-  box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.14),
-    0 28px 65px -14px rgba(0, 0, 0, 0.85),
-    0 0 35px -8px rgba(197, 160, 89, 0.12) !important;
-  padding: 48px 50px !important;
-}
-
-.service-icon {
-  border-radius: 18px !important;
-  background: linear-gradient(135deg, rgba(197, 160, 89, 0.22) 0%, rgba(197, 160, 89, 0.06) 100%) !important;
-  border: 1px solid rgba(197, 160, 89, 0.45) !important;
-  color: #ffd978 !important;
-  box-shadow: 0 0 24px -2px rgba(197, 160, 89, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.2) !important;
-  width: 58px !important;
-  height: 58px !important;
-}
-
-.service-detail h3 {
-  color: #ffffff !important;
-}
-
-.service-detail > p {
-  color: #c5c1b5 !important;
-  font-size: 13px !important;
-  line-height: 1.9 !important;
-}
-
-.service-detail li {
-  color: #e8e4d8 !important;
-}
-
-/* Service Tabs */
-.service-tab {
-  border-radius: 16px !important;
-  padding: 12px 20px !important;
-  margin-bottom: 8px !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
-  transition: all 0.25s ease !important;
-}
-
-.service-tab:hover {
-  background: rgba(197, 160, 89, 0.08) !important;
-  color: #ffffff !important;
-}
-
-.service-tab.active {
-  background: linear-gradient(135deg, rgba(197, 160, 89, 0.16) 0%, rgba(197, 160, 89, 0.04) 100%) !important;
-  border: 1px solid rgba(197, 160, 89, 0.35) !important;
-  color: #ffd978 !important;
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.12);
 }
 
 /* Team Cards */
@@ -500,7 +441,7 @@ body, .company-site {
   background: linear-gradient(135deg, #f7e6c4 0%, #dec38c 50%, #c5a059 100%) !important;
   -webkit-background-clip: text !important;
   -webkit-text-fill-color: transparent !important;
-  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-family: var(--font-display) !important;
   font-size: 26px !important;
   font-weight: 600 !important;
   line-height: 1 !important;
@@ -520,7 +461,7 @@ body, .company-site {
 
 .profile-stats {
   display: grid !important;
-  grid-template-columns: repeat(4, 1fr) !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
   gap: 16px !important;
   margin-top: 36px !important;
   padding-top: 0 !important;
@@ -552,7 +493,7 @@ body, .company-site {
   background: linear-gradient(135deg, #f7e6c4 0%, #dec38c 50%, #c5a059 100%) !important;
   -webkit-background-clip: text !important;
   -webkit-text-fill-color: transparent !important;
-  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-family: var(--font-display) !important;
   font-size: 32px !important;
   font-weight: 600 !important;
   line-height: 1 !important;
@@ -575,9 +516,9 @@ body, .company-site {
   margin-top: 4px;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
   .profile-stats {
-    grid-template-columns: repeat(2, 1fr) !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
 }
 

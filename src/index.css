@@ -1,20 +1,24 @@
-@import "./lightswind.css";
 @import "tailwindcss";
-@import "lenis/dist/lenis.css";
+@import "@fontsource-variable/fraunces/standard.css";
+@import "@fontsource-variable/fraunces/standard-italic.css";
+@import "@fontsource-variable/dm-sans/standard.css";
+@import "@fontsource-variable/dm-sans/standard-italic.css";
 
 :root {
-  --bg-deep: #080808;
-  --bg-surface: #0f0f11;
-  --bg-card: #141417;
+  --font-display: 'Fraunces Variable', Georgia, serif;
+  --font-editorial: var(--font-display);
+  --font-body: 'DM Sans Variable', 'Segoe UI', sans-serif;
+  --bg-deep: #070806;
+  --bg-surface: #0b0c09;
+  --bg-card: #121310;
   --gold-primary: #c5a059;
-  --gold-light: #e6ca85;
-  --gold-dark: #8e682e;
-  --gold-amber: #d4af37;
-  --text-bone: #f5f2eb;
-  --text-muted: #9e9a91;
-  --text-dim: #5c5851;
-  --border-gold: rgba(197, 160, 89, 0.22);
-  --border-subtle: rgba(255, 255, 255, 0.07);
+  --gold-light: #f0dbb0;
+  --gold-dark: #8e6b2e;
+  --text-bone: #f5f3ee;
+  --text-muted: #aba89d;
+  --text-dim: #79756b;
+  --border-gold: rgba(197, 160, 89, 0.24);
+  --border-subtle: rgba(255, 255, 255, 0.08);
 }
 
 * {
@@ -24,7 +28,7 @@
 html {
   background-color: var(--bg-deep);
   color: var(--text-bone);
-  scroll-behavior: auto; /* Managed by Lenis */
+  scroll-behavior: auto;
   color-scheme: dark;
 }
 
@@ -32,176 +36,14 @@ body {
   margin: 0;
   background-color: var(--bg-deep);
   color: var(--text-bone);
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-family: var(--font-body);
+  font-optical-sizing: auto;
   overflow-x: hidden;
-  selection-background-color: var(--gold-primary);
-  selection-color: #000000;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 ::selection {
-  background: #c5a059;
-  color: #080808;
-}
-
-/* Typography Helpers */
-.font-serif-luxury {
-  font-family: 'Cormorant Garamond', Georgia, serif;
-}
-
-.font-cinzel {
-  font-family: 'Cinzel', Georgia, serif;
-}
-
-.font-sans-clean {
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-}
-
-/* Subtle Film Grain Noise Texture */
-.film-grain {
-  position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100vh;
-  pointer-events: none;
-  z-index: 999;
-  opacity: 0.032;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-}
-
-/* Ambient Radial Backlights */
-.amber-glow-hero {
-  background: radial-gradient(circle at 50% 40%, rgba(197, 160, 89, 0.12) 0%, rgba(212, 175, 55, 0.04) 45%, transparent 70%);
-}
-
-.amber-glow-card {
-  background: radial-gradient(circle at 50% 0%, rgba(197, 160, 89, 0.09) 0%, transparent 60%);
-}
-
-.amber-glow-spot {
-  position: absolute;
-  width: 500px;
-  height: 500px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(197, 160, 89, 0.08) 0%, transparent 70%);
-  pointer-events: none;
-  filter: blur(50px);
-}
-
-/* Gold Gradients */
-.text-gold-gradient {
-  background: linear-gradient(135deg, #f5e4b8 0%, #c5a059 50%, #9e7638 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.border-gold-gradient {
-  border-image: linear-gradient(135deg, rgba(245, 228, 184, 0.4), rgba(197, 160, 89, 0.15), rgba(158, 118, 56, 0.4)) 1;
-}
-
-.bg-gold-gradient {
-  background: linear-gradient(135deg, #f0dfb2 0%, #c5a059 50%, #8e682e 100%);
-}
-
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 5px;
-}
-::-webkit-scrollbar-track {
-  background: #080808;
-}
-::-webkit-scrollbar-thumb {
-  background: #25221d;
-  border-radius: 9999px;
-  border: 1px solid rgba(197, 160, 89, 0.15);
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #c5a059;
-}
-
-/* Luxury Card Borders */
-.luxury-card {
-  background: linear-gradient(160deg, rgba(22, 22, 25, 0.85) 0%, rgba(12, 12, 14, 0.95) 100%);
-  border: 1px solid rgba(197, 160, 89, 0.14);
-  backdrop-filter: blur(12px);
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.luxury-card:hover {
-  border-color: rgba(197, 160, 89, 0.4);
-  box-shadow: 0 10px 40px -10px rgba(197, 160, 89, 0.15);
-}
-
-/* Bottle / Showcase Stage */
-.bottle-stage {
-  position: relative;
-  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.bottle-stage:hover {
-  transform: translateY(-8px);
-}
-
-/* Monogram Seal */
-.monogram-seal {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  border: 1px solid rgba(197, 160, 89, 0.35);
-  background: radial-gradient(circle, rgba(197, 160, 89, 0.08) 0%, transparent 80%);
-}
-
-/* Lenis smooth scrolling rules */
-html.lenis, html.lenis body {
-  height: auto;
-}
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-.lenis.lenis-smooth [data-lenis-prevent] {
-  overscroll-behavior: contain;
-}
-.lenis.lenis-stopped {
-  overflow: hidden;
-}
-.lenis.lenis-scrolling iframe {
-  pointer-events: none;
-}
-
-/* Custom Cursor */
-.custom-cursor-dot {
-  position: fixed;
-  width: 8px;
-  height: 8px;
-  background-color: #c5a059;
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 99999;
-  transform: translate(-50%, -50%);
-  transition: opacity 0.2s ease, transform 0.1s ease-out;
-}
-
-.custom-cursor-ring {
-  position: fixed;
-  width: 40px;
-  height: 40px;
-  border: 1px solid rgba(197, 160, 89, 0.45);
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 99998;
-  transform: translate(-50%, -50%);
-  transition: width 0.3s ease, height 0.3s ease, border-color 0.3s ease;
-}
-
-/* Hairline borders */
-.hairline-b {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
-.hairline-t {
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-}
-.hairline-gold-b {
-  border-bottom: 1px solid rgba(197, 160, 89, 0.22);
+  background: rgba(197, 160, 89, 0.35);
+  color: #ffffff;
 }

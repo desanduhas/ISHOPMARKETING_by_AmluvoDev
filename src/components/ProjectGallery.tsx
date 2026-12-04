@@ -1,5 +1,9 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight, Maximize2, Minimize2, X } from 'lucide-react';
+import { useLayoutEffect, useRef, useState } from 'react';
+import { CaretLeftIcon as CaretLeft } from '@phosphor-icons/react/CaretLeft';
+import { CaretRightIcon as CaretRight } from '@phosphor-icons/react/CaretRight';
+import { CornersOutIcon as CornersOut } from '@phosphor-icons/react/CornersOut';
+import { CornersInIcon as CornersIn } from '@phosphor-icons/react/CornersIn';
+import { XIcon as X } from '@phosphor-icons/react/X';
 import './project-gallery.css';
 
 type Project = {
@@ -41,7 +45,7 @@ export default function ProjectGallery({ project, onClose, returnFocus }: {
 }) {
   const [active, setActive] = useState(0);
   const [expanded, setExpanded] = useState(false);
-  const dialogRef = useRef<HTMLDivElement>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
   const total = project.gallery.length;
@@ -50,45 +54,39 @@ export default function ProjectGallery({ project, onClose, returnFocus }: {
   const step = (direction: number) => setActive((index) => (index + direction + total) % total);
 
   useLayoutEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    dialog.showModal();
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     closeRef.current?.focus({ preventScroll: true });
     return () => {
+      dialog.close();
       document.body.style.overflow = previousOverflow;
       returnFocus?.focus({ preventScroll: true });
     };
   }, [returnFocus]);
 
-  useEffect(() => {
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        event.preventDefault();
-        if (expanded) setExpanded(false); else onClose();
-      }
-      if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
-        event.preventDefault();
-        setActive((index) => (index + (event.key === 'ArrowRight' ? 1 : -1) + total) % total);
-      }
-      if (event.key === 'Tab') {
-        const controls = [...(dialogRef.current?.querySelectorAll<HTMLElement>('a[href], button:not([disabled])') || [])]
-          .filter((element) => element.getClientRects().length > 0);
-        if (!controls.length) return;
-        const first = controls[0];
-        const last = controls[controls.length - 1];
-        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
-        if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
-      }
-    };
-    document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [expanded, total, onClose]);
-
   return (
-    <div className="modal-backdrop gallery-backdrop" onMouseDown={(event) => {
-      if (event.target === event.currentTarget) onClose();
-    }}>
-      <div ref={dialogRef} className={`project-modal gallery-modal${expanded ? ' is-expanded' : ''}`}
-        role="dialog" aria-modal="true" aria-labelledby="project-modal-title">
+    <dialog
+      ref={dialogRef}
+      className="gallery-backdrop"
+      aria-labelledby="project-modal-title"
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+      onCancel={(event) => {
+        event.preventDefault();
+        if (expanded) setExpanded(false);
+        else onClose();
+      }}
+      onKeyDown={(event) => {
+        if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+        event.preventDefault();
+        step(event.key === 'ArrowRight' ? 1 : -1);
+      }}
+    >
+      <div className={`gallery-modal${expanded ? ' is-expanded' : ''}`}>
         <header className="viewer-topbar">
           <div className="viewer-brand"><img src="/res/img/ism-logo-official-white.png" alt="I Shop Marketing" /><span>THE CREATIVE COLLECTION</span></div>
           <div className="viewer-topline"><span>{project.category}</span><button ref={closeRef} type="button" className="viewer-close" onClick={onClose} aria-label="Close project details"><X size={20} /></button></div>
@@ -106,15 +104,15 @@ export default function ProjectGallery({ project, onClose, returnFocus }: {
               }}>
               <img key={image} className="viewer-image" src={image} alt={`${project.title} — ${title}`} />
               <button type="button" className="viewer-zoom" aria-label={expanded ? 'Return to gallery view' : 'Enlarge artwork'} aria-pressed={expanded} onClick={() => setExpanded(!expanded)}>
-                {expanded ? <Minimize2 size={17} /> : <Maximize2 size={17} />}
+                {expanded ? <CornersIn size={17} /> : <CornersOut size={17} />}
               </button>
             </div>
             <div className="viewer-toolbar">
               <div className="viewer-caption"><small>THE ARTWORK</small><strong>{title}</strong></div>
               <div className="viewer-controls">
-                <button className="viewer-arrow" type="button" onClick={() => step(-1)} aria-label="Previous artwork"><ChevronLeft size={19} /></button>
+                <button className="viewer-arrow" type="button" onClick={() => step(-1)} aria-label="Previous artwork"><CaretLeft size={19} /></button>
                 <span className="viewer-count" aria-live="polite" aria-atomic="true"><b>{String(active + 1).padStart(2, '0')}</b><span> / {String(total).padStart(2, '0')}</span></span>
-                <button className="viewer-arrow" type="button" onClick={() => step(1)} aria-label="Next artwork"><ChevronRight size={19} /></button>
+                <button className="viewer-arrow" type="button" onClick={() => step(1)} aria-label="Next artwork"><CaretRight size={19} /></button>
               </div>
             </div>
             <div className="modal-gallery viewer-thumbnails" aria-label="Choose an artwork">
@@ -134,6 +132,6 @@ export default function ProjectGallery({ project, onClose, returnFocus }: {
         </div>
         <footer className="viewer-footer"><span>CREATIVE SOLUTIONS. MEANINGFUL CONNECTIONS.</span><span>I SHOP MARKETING (PVT) LTD</span></footer>
       </div>
-    </div>
+    </dialog>
   );
 }

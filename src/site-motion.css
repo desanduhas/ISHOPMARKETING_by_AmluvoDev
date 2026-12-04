@@ -1,20 +1,95 @@
-/* Content stays visible by default; GSAP only applies motion when permitted. */
-.scroll-progress { position: fixed; z-index: 80; top: 0; left: 0; right: 0; height: 2px; pointer-events: none; }
-.scroll-progress-fill { display: block; width: 100%; height: 100%; background: #d9ba78; transform: scaleX(0); transform-origin: left center; }
-.page-intro { position: fixed; inset: 0; z-index: 200; display: grid; grid-template-columns: 1fr 1fr; pointer-events: none; }
-.page-intro-panel { display: block; background: #090a08; }
-.page-intro-panel-left { border-right: 1px solid rgba(197,160,89,.12); }
-.page-intro-mark { position: absolute; z-index: 2; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; }
-.page-intro-mark img { width: 118px; height: auto; }
-.page-intro-mark span { color: #ad9565; font-size: 7px; font-weight: 700; letter-spacing: .2em; }
-.hero-title-line { display: block; overflow: hidden; padding: .12em 0 .16em; margin: -.12em 0 -.16em; perspective: 600px; }
-.hero-title-line + .hero-title-line { margin-top: -.02em; }
-.hero-letter { display: inline-block; transform-origin: center bottom; }
-.hero-title-line em { white-space: nowrap; }
-.hero .visual-frame, .hero .hero-brand-mark { will-change: transform; }
-.company-site .project-card { scroll-margin-top: 100px; }
+/* Subtle motion helpers — content always stays visible by default. */
+.scroll-progress {
+  position: fixed;
+  z-index: 80;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  pointer-events: none;
+}
+
+.scroll-progress-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #c5a059, #f0d8a8);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.page-intro {
+  position: fixed;
+  z-index: 200;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: clip;
+  pointer-events: none;
+  animation: intro-dismiss 1.87s step-end forwards;
+}
+
+.page-intro-panel {
+  background: #090a08;
+  animation: intro-uncover 1.05s cubic-bezier(.65, 0, .35, 1) .82s both;
+}
+
+.page-intro-panel-left {
+  --panel-travel: -102%;
+  border-right: 1px solid rgba(197, 160, 89, .16);
+}
+
+.page-intro-panel-right { --panel-travel: 102%; }
+
+.page-intro-mark {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 18px;
+  animation: intro-wordmark 1.28s ease both;
+}
+
+.page-intro-mark img {
+  width: clamp(88px, 9vw, 118px);
+  height: auto;
+}
+
+.page-intro-mark span {
+  color: #c2a775;
+  font-size: .65rem;
+  font-weight: 650;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+
+.company-site:focus-within .page-intro {
+  opacity: 0;
+}
+
+@keyframes intro-uncover {
+  from { transform: translateX(0); }
+  to { transform: translateX(var(--panel-travel)); }
+}
+
+@keyframes intro-wordmark {
+  0% { opacity: 0; transform: translateY(14px); }
+  48%, 74% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-10px); }
+}
+
+@keyframes intro-dismiss {
+  to { visibility: hidden; }
+}
+
+.company-site .project-card {
+  scroll-margin-top: 96px;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .page-intro { display: none; }
-  .scroll-progress { display: none; }
-  .hero .visual-frame, .hero .hero-brand-mark { will-change: auto; }
+  .page-intro,
+  .scroll-progress {
+    display: none;
+  }
 }

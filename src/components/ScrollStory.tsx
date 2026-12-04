@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef } from 'react';
-import { ArrowDown, ArrowUpRight } from 'lucide-react';
+import { ArrowDownIcon as ArrowDown } from '@phosphor-icons/react/ArrowDown';
+import { ArrowUpRightIcon as ArrowUpRight } from '@phosphor-icons/react/ArrowUpRight';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import './scroll-story.css';
@@ -11,19 +12,19 @@ const chapters = [
     step: '01', name: 'Strategy', title: 'A clear', emphasis: 'direction.',
     text: 'Every meaningful brand starts with a good question. We connect your goals, your audience and your next move.',
     image: '/res/projects/devii-brandmark.png', alt: 'DEVII Ayurvedic Products brand identity artwork',
-    caption: 'DEVII / BRAND IDENTITY', color: '#141b15',
+    caption: 'DEVII / BRAND IDENTITY',
   },
   {
     step: '02', name: 'Creativity', title: 'An idea', emphasis: 'brought to life.',
     text: 'Then we give that thinking a voice. Distinctive design and thoughtful content turn a direction into something people can feel.',
     image: '/res/projects/island-tea-oreo.png', alt: 'Island Tea Company Oreo milk tea creative',
-    caption: 'ISLAND TEA CO. / SOCIAL CREATIVE', color: '#241e16',
+    caption: 'ISLAND TEA CO. / SOCIAL CREATIVE',
   },
   {
     step: '03', name: 'Connection', title: 'Made to', emphasis: 'make a mark.',
     text: 'We bring the details together to help your brand connect with people, in their feeds and in the real world.',
     image: '/res/projects/seedevi-roast.png', alt: 'Seedevi Family Restaurant food promotion artwork',
-    caption: 'SEEDEVI / PROMOTIONAL CREATIVE', color: '#281813',
+    caption: 'SEEDEVI / PROMOTIONAL CREATIVE',
   },
 ];
 
@@ -38,7 +39,6 @@ export default function ScrollStory() {
     const context = gsap.context(() => {
       media.add('(min-width: 901px) and (min-height: 641px) and (prefers-reduced-motion: no-preference)', () => {
         const panels = Array.from(section.querySelectorAll<HTMLElement>('.story-chapter'));
-        const pin = section.querySelector<HTMLElement>('.scroll-story-pin');
         const progress = section.querySelector<HTMLElement>('.story-scroll-progress span');
         section.classList.add('story-motion-ready');
         section.dataset.storyStep = '0';
@@ -62,10 +62,9 @@ export default function ScrollStory() {
           },
         });
         timeline.to(progress, { scaleX: 1, duration: 3 }, 0);
-        chapters.slice(1).forEach((chapter, offset) => {
+        panels.slice(1).forEach((next, offset) => {
           const index = offset + 1;
           const previous = panels[index - 1];
-          const next = panels[index];
           const position = index === 1 ? 0.85 : 1.95;
           timeline.to(previous.querySelector('.story-copy'), { y: -35, opacity: 0, duration: 0.25 }, position);
           timeline.to(previous.querySelector('.story-art'), { x: -75, rotation: -11, scale: 0.88, opacity: 0, duration: 0.4 }, position);
@@ -73,9 +72,7 @@ export default function ScrollStory() {
           timeline.set(next, { opacity: 1 }, position + 0.08);
           timeline.fromTo(next.querySelector('.story-copy'), { y: 42, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3 }, position + 0.1);
           timeline.fromTo(next.querySelector('.story-art'), { x: 95, rotation: 12, scale: 0.88, opacity: 0 }, { x: 0, rotation: 0, scale: 1, opacity: 1, duration: 0.42 }, position + 0.08);
-          timeline.to(pin, { backgroundColor: chapter.color, duration: 0.5 }, position);
         });
-        timeline.to(section.querySelector('.story-orbit'), { rotation: 55, scale: 1.14, duration: 3 }, 0);
         timeline.eventCallback('onUpdate', () => {
           syncChapter(timeline.progress());
         });
@@ -102,7 +99,6 @@ export default function ScrollStory() {
             <span className="story-scroll-cue" aria-hidden="true">SCROLL TO EXPLORE <ArrowDown size={13} /></span>
           </div>
           <div className="story-stage">
-            <div className="story-orbit" aria-hidden="true" />
             {chapters.map((chapter) => (
               <article className="story-chapter" key={chapter.step}>
                 <div className="story-copy">
