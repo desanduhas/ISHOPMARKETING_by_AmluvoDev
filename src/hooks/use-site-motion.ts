@@ -184,7 +184,7 @@ export function useSiteMotion(rootRef: RefObject<HTMLDivElement | null>, project
     if (!root) return;
     const media = gsap.matchMedia();
     media.add('(prefers-reduced-motion: no-preference)', () =>
-      observeScrollAppearance(root.querySelectorAll<HTMLElement>('.project-card')),
+      observeScrollAppearance(root.querySelectorAll<HTMLElement>('.project-entry')),
     );
     return () => media.revert();
   }, [rootRef, projectFilter]);

@@ -728,6 +728,10 @@ body {
   align-items: start;
 }
 
+.project-entry {
+  min-width: 0;
+}
+
 .project-card {
   display: block;
   width: 100%;
@@ -802,6 +806,15 @@ body {
   color: var(--site-muted);
   font-size: .875rem;
   margin-top: 4px;
+}
+
+.project-case-study {
+  min-height: 28px;
+  margin-top: 6px;
+  color: var(--site-gold-light);
+  text-decoration: underline;
+  text-underline-offset: .24em;
+  text-decoration-color: rgba(226, 201, 144, .45);
 }
 
 @media (max-width: 900px) {

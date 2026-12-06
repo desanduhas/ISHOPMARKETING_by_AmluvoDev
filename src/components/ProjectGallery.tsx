@@ -3,6 +3,7 @@ import { CaretLeftIcon as CaretLeft } from '@phosphor-icons/react/CaretLeft';
 import { CaretRightIcon as CaretRight } from '@phosphor-icons/react/CaretRight';
 import { CornersOutIcon as CornersOut } from '@phosphor-icons/react/CornersOut';
 import { CornersInIcon as CornersIn } from '@phosphor-icons/react/CornersIn';
+import { ArrowUpRightIcon as ArrowUpRight } from '@phosphor-icons/react/ArrowUpRight';
 import { XIcon as X } from '@phosphor-icons/react/X';
 import './project-gallery.css';
 
@@ -12,6 +13,7 @@ type Project = {
   subtitle: string;
   category: string;
   description: string;
+  caseStudy?: string;
   tags: string[];
   gallery: string[];
 };
@@ -127,6 +129,11 @@ export default function ProjectGallery({ project, onClose, returnFocus }: {
             <p className="viewer-subtitle">{project.subtitle}</p>
             <p className="viewer-description">{project.description}</p>
             <div className="viewer-tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
+            {project.caseStudy && (
+              <a className="text-link project-case-study viewer-case-study" href={project.caseStudy}>
+                Read case study <ArrowUpRight size={14} aria-hidden="true" />
+              </a>
+            )}
             <div className="viewer-credit"><span>CREATIVE PARTNER</span><strong>I Shop Marketing</strong><small>Thoughtfully created. Always on time.</small></div>
           </aside>
         </div>

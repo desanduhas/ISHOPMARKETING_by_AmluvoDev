@@ -1,0 +1,227 @@
+@import "@fontsource-variable/fraunces/standard.css";
+@import "@fontsource-variable/dm-sans/standard.css";
+
+:root {
+  color-scheme: dark;
+  --background: #10110e;
+  --artwork: #171913;
+  --text: #f5f3ee;
+  --muted: #c1baaa;
+  --gold: #efd7a4;
+  --rule: #49402e;
+  --font-display: 'Fraunces Variable', Georgia, serif;
+  --font-body: 'DM Sans Variable', 'Segoe UI', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at 14% 12%, #282219 0%, transparent 45rem), var(--background);
+  color: var(--text);
+  font: 1rem/1.65 var(--font-body);
+}
+
+a { color: inherit; }
+
+a:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 5px;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.case-shell {
+  width: min(100% - 3rem, 72rem);
+  margin-inline: auto;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 1;
+  inset: .75rem auto auto .75rem;
+  padding: .55rem .9rem;
+  color: var(--background);
+  background: var(--gold);
+  transform: translateY(calc(-100% - 1rem));
+}
+
+.skip-link:focus { transform: translateY(0); }
+
+.case-header { border-bottom: 1px solid var(--rule); }
+
+.case-header .case-shell,
+.case-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  padding-block: 1.25rem;
+}
+
+.brand,
+.case-nav {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.brand {
+  font-size: .875rem;
+  font-weight: 650;
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.brand img { width: 3rem; }
+
+.brand span {
+  padding-inline-start: .8rem;
+  border-inline-start: 1px solid var(--rule);
+}
+
+.case-nav { gap: clamp(.75rem, 3vw, 2rem); }
+
+.case-nav a,
+.case-link {
+  font-size: .875rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.case-nav a:hover,
+.case-link:hover {
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+
+.case-link { color: var(--gold); }
+
+.case-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .8fr);
+  align-items: center;
+  gap: clamp(2.5rem, 6vw, 6rem);
+  margin-block: clamp(3rem, 8vw, 7rem) clamp(3rem, 7vw, 6rem);
+}
+
+.case-label {
+  margin: 0 0 1rem;
+  color: var(--gold);
+  font-size: .75rem;
+  font-weight: 650;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+h1, h2 { font-family: var(--font-display); font-weight: 400; }
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.9rem, 6.5vw, 5.85rem);
+  line-height: 1.02;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+
+.case-intro {
+  max-width: 34rem;
+  margin-block: 1.5rem 0;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.65vw, 1.24rem);
+}
+
+.case-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  margin: 2rem 0 0;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--rule);
+}
+
+.case-facts dt {
+  margin-bottom: .22rem;
+  color: var(--muted);
+  font-size: .8rem;
+}
+
+.case-facts dd { margin: 0; font-size: .95rem; }
+
+figure { margin: 0; }
+
+.case-cover img,
+.case-gallery img {
+  border-radius: 1.15rem;
+  background: var(--artwork);
+}
+
+.case-cover img {
+  width: 100%;
+  max-height: 36rem;
+  object-fit: contain;
+}
+
+figcaption {
+  margin-top: .65rem;
+  color: var(--muted);
+  font-size: .85rem;
+}
+
+.case-gallery {
+  padding-block: clamp(1.75rem, 4vw, 3.5rem) clamp(3rem, 6vw, 6rem);
+  border-top: 1px solid var(--rule);
+}
+
+.case-gallery h2 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  line-height: 1.15;
+}
+
+.case-gallery > p {
+  max-width: 43rem;
+  margin: .8rem 0 1.6rem;
+  color: var(--muted);
+}
+
+.case-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 1.75rem;
+}
+
+.case-gallery img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+}
+
+.case-footer {
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: .875rem;
+}
+
+.case-footer p { margin: 0; }
+
+@media (max-width: 47rem) {
+  .case-shell { width: min(100% - 2rem, 37rem); }
+  .case-hero { grid-template-columns: 1fr; }
+  .case-cover img { max-height: 29rem; }
+}
+
+@media (max-width: 32rem) {
+  .case-header .case-shell { flex-wrap: nowrap; gap: .65rem; }
+  .brand { gap: .45rem; }
+  .brand img { width: 2.15rem; }
+  .brand span { max-width: 6rem; padding-inline-start: .45rem; }
+  .case-nav a { font-size: .78rem; }
+  .case-gallery-grid { grid-template-columns: 1fr; }
+}

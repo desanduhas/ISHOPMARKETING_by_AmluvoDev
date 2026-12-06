@@ -85,6 +85,7 @@ const projects = [
       'A brand identity inspired by Ayurvedic heritage, combining an expressive goddess motif, a peacock feather and a natural green and gold palette.',
     cover: '/res/projects/devii-brandmark.png',
     companionCover: '/res/projects/devii-identity.png',
+    caseStudy: '/work/devii-ayurvedic-products/',
     gallery: [
       '/res/projects/devii-identity.png',
       '/res/projects/devii-brandmark.png',
@@ -100,6 +101,7 @@ const projects = [
     description:
       'Social media creatives for Island Tea Company and Ceylon Coffee Club, Dambulla, bringing their drinks and café experience to the forefront.',
     cover: '/res/projects/island-tea-oreo.png',
+    caseStudy: '/work/island-tea-co/',
     gallery: [
       '/res/projects/island-tea-oreo.png',
       '/res/projects/island-tea-coffee.png',
@@ -413,30 +415,36 @@ function App() {
             </div>
             <div className="project-grid">
               {visibleProjects.map((project) => (
-                <button
-                  className={`project-card project-${project.id}`}
-                  type="button"
-                  key={project.id}
-                  aria-haspopup="dialog"
-                  onClick={(event) => {
-                    triggerRef.current = event.currentTarget;
-                    setSelectedProject(project);
-                  }}
-                >
-                  <span className={project.companionCover ? 'project-image project-image-pair' : 'project-image'}>
-                    <img src={project.cover} alt="" loading="lazy" decoding="async" />
-                    {project.companionCover && (
-                      <img src={project.companionCover} alt="" loading="lazy" decoding="async" />
-                    )}
-                  </span>
-                  <span className="project-meta">
-                    <span>
-                      <span className="project-title">{project.title}</span>
-                      <span className="project-category">{project.category}</span>
+                <div className="project-entry" key={project.id}>
+                  <button
+                    className={`project-card project-${project.id}`}
+                    type="button"
+                    aria-haspopup="dialog"
+                    onClick={(event) => {
+                      triggerRef.current = event.currentTarget;
+                      setSelectedProject(project);
+                    }}
+                  >
+                    <span className={project.companionCover ? 'project-image project-image-pair' : 'project-image'}>
+                      <img src={project.cover} alt="" loading="lazy" decoding="async" />
+                      {project.companionCover && (
+                        <img src={project.companionCover} alt="" loading="lazy" decoding="async" />
+                      )}
                     </span>
-                    <ArrowUpRight size={19} aria-hidden="true" />
-                  </span>
-                </button>
+                    <span className="project-meta">
+                      <span>
+                        <span className="project-title">{project.title}</span>
+                        <span className="project-category">{project.category}</span>
+                      </span>
+                      <ArrowUpRight size={19} aria-hidden="true" />
+                    </span>
+                  </button>
+                  {project.caseStudy && (
+                    <a className="text-link project-case-study" href={project.caseStudy} aria-label={`Read case study for ${project.title}`}>
+                      Read case study <ArrowUpRight size={14} aria-hidden="true" />
+                    </a>
+                  )}
+                </div>
               ))}
             </div>
           </div>
@@ -448,7 +456,7 @@ function App() {
               <p className="section-label">About iSM</p>
               <h2 id="about-title">Based in Colombo.<br /><em>Working across Sri Lanka.</em></h2>
               <p className="lead">
-                We started in Colombo in 2020. Today our team develops brand identities, produces content and runs campaigns across Sri Lanka.
+                I Shop Marketing (iSM) is a marketing and creative agency founded in Colombo in 2020. We develop brand identities, produce content and run campaigns across Sri Lanka.
               </p>
               <div className="about-signature">
                 <img className="signature-mark" src="/res/img/ism-logo-official-white.png" alt="" width="536" height="277" loading="lazy" />

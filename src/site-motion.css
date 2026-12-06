@@ -83,7 +83,8 @@
   to { visibility: hidden; }
 }
 
-.company-site .project-card {
+.company-site .project-card,
+.company-site .project-case-study {
   scroll-margin-top: 96px;
 }
 
